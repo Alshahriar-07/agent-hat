@@ -1,0 +1,30 @@
+:root {
+  --bg: #07090b;
+  --bg-elevated: #0b0f13;
+  --panel: #0e1216;
+  --panel-2: #141a20;
+  --panel-3: #1a222a;
+  --border: #1f2831;
+  --border-strong: #2b3742;
+  --text: #d7dee5;
+  --text-bright: #f1f5f8;
+  --muted: #7c8894;
+  --faint: #56616c;
+  --accent: #35d0e0;
+  --accent-dim: rgba(53, 208, 224, 0.12);
+  --accent-border: rgba(53, 208, 224, 0.45);
+  --green: #4cc38a;
+  --green-dim: rgba(76, 195, 138, 0.12);
+  --amber: #e0a33a;
+  --amber-dim: rgba(224, 163, 58, 0.12);
+  --red: #e5484d;
+  --red-dim: rgba(229, 72, 77, 0.13);
+  --violet: #9b87f5;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", monospace;
+  --sidebar-width: 208px;
+  --topbar-height: 48px;
+  --mono-size: 12.5px;
+}
