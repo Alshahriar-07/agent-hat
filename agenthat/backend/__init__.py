@@ -1,0 +1,1 @@
+"""AgentHat backend package."""
