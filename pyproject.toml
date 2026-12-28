@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "AgentHat - AI-first cybersecurity research workstation"
 requires-python = ">=3.11"
 dependencies = [
-    "fastapi>=0.115",
+    "fastapi>=0.168.5",
     "uvicorn>=0.30",
     "pydantic>=2.7",
     "httpx>=0.27",
