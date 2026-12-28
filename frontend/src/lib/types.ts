@@ -174,6 +174,7 @@ export interface ReportItem {
   content: string;
   reviewed: boolean;
   finding_ids: string[];
+  issues: string[];
   created_at: string;
   updated_at: string;
 }
@@ -217,6 +218,7 @@ export interface TerminalSessionInfo {
   shell: string;
   title: string;
   cwd: string;
+  mode: string;
   status: string;
   created_at: string;
 }

@@ -145,7 +145,7 @@ def run_preflight(
     frontend = root / "frontend"
     results: list[CheckResult] = []
 
-    for module in ("fastapi", "uvicorn", "pydantic", "httpx", "keyring", "fpdf2"):
+    for module in ("fastapi", "uvicorn", "pydantic", "httpx", "keyring", "fpdf"):
         results.append(_check_module(module))
 
     node = which("node")

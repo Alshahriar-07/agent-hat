@@ -2,3 +2,22 @@ PLAN/
 PROJECT_BRAIN.md
 README-for agent.md
 TRACE.md
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Frontend / Tauri build output
+frontend/node_modules/
+frontend/dist/
+frontend/src-tauri/target/
+frontend/src-tauri/gen/
+
+# Local runtime data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.worktrees/

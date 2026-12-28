@@ -97,6 +97,48 @@ export const api = {
   raw: apiRequest,
 };
 
+/** Download a binary or text response with the bearer token, then save it with the given filename. */
+export async function downloadFile(
+  path: string,
+  fallbackName: string,
+  method: "GET" | "POST" = "GET",
+): Promise<void> {
+  const cfg = await getBackendConfig();
+  let response: Response;
+  try {
+    response = await fetch(`${cfg.baseUrl}${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${cfg.token}` },
+    });
+  } catch {
+    throw new ApiError(0, "backend_unavailable", "Cannot reach the AgentHat backend.");
+  }
+  if (!response.ok) {
+    let message = `Download failed (${response.status}).`;
+    let code = "download_failed";
+    try {
+      const data = await response.json();
+      if (data?.error?.message) message = data.error.message;
+      if (data?.error?.code) code = data.error.code;
+    } catch {
+      // ignore non-JSON error bodies
+    }
+    throw new ApiError(response.status, code, message);
+  }
+  const blob = await response.blob();
+  const disposition = response.headers.get("content-disposition") ?? "";
+  const match = /filename="?([^";]+)"?/.exec(disposition);
+  const filename = match?.[1] ?? fallbackName;
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
 export function errorMessage(error: unknown): string {
   if (error instanceof ApiError) return error.message;
   if (error instanceof Error) return error.message;
