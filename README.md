@@ -1,88 +1,137 @@
-![AgentHat Workstation](assets/banner.jpeg)
+<div align="center">
+
+<img src="assets/banner.jpeg" alt="AgentHat Workstation" width="100%">
+
+<br>
 
 # AgentHat
 
-**An AI-powered cybersecurity research workstation for bug bounty hunters and ethical security researchers.**
+### ◈ AI-Powered Cybersecurity Research Workstation
 
-AgentHat is a native desktop application designed to bring AI-assisted security research, project management, browser workflows, terminal operations, and vulnerability analysis into one unified workspace.
+**Observe. Research. Understand.**
 
-Instead of switching between multiple tools and AI interfaces, AgentHat aims to provide a centralized environment where researchers can manage tasks, coordinate AI agents, observe execution, collect evidence, and organize findings.
+An AI-powered desktop environment for bug bounty hunters, security researchers, and developers.
 
-> Built for authorized security research, bug bounty hunting, and ethical testing.
+<br>
+
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](https://github.com/Alshahriar-07/AgentHat)
+[![Framework](https://img.shields.io/badge/Desktop-Tauri%202-FFC131?style=flat-square&logo=tauri&logoColor=black)](https://tauri.app/)
+[![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Backend](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Language](https://img.shields.io/badge/Language-Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Development](https://img.shields.io/badge/Status-Active%20Development-orange?style=flat-square)](https://github.com/Alshahriar-07/AgentHat)
+
+<br>
+
+[Features](#-features) · [Architecture](#-architecture) · [Installation](#-getting-started) · [Roadmap](#-roadmap) · [Contributing](#-contributing)
+
+</div>
 
 ---
 
-## Overview
+## ◈ Overview
 
-AgentHat combines AI agents with a dedicated cybersecurity research environment.
+Security research often requires switching between terminals, browsers, AI interfaces, testing tools, and documentation systems.
 
-Give the agent a research task, define the authorized scope, configure your preferred AI provider, and monitor its work through a unified workstation.
+**AgentHat aims to bring these workflows together.**
 
-The goal is not simply to generate security reports. It is to make AI-assisted research workflows more observable, manageable, and practical.
+It is a native desktop workstation designed to combine AI-assisted research, project management, tool integration, execution monitoring, and vulnerability analysis into one unified environment.
 
-## Features
+The vision is to evolve AgentHat into a capable autonomous security research agent that can plan investigations, coordinate tools, analyze results, validate findings, and produce structured reports.
 
-### AI Agent Workspace
-- AI-assisted research task management.
-- Task planning and execution.
-- Execution status and activity monitoring.
-- Task history and progress tracking.
+> Built for authorized security research, bug bounty hunting, and ethical security testing.
+
+---
+
+## ✳ Features
+
+### ◉ AI Agent Workspace
+
+A dedicated environment for managing AI-assisted security research.
+
+- Task planning and execution foundations.
+- Research task management.
+- Execution status monitoring.
+- Activity and task history.
 - Multiple AI provider configurations.
 
-### AI Provider Management
-- Configure different AI providers.
-- Save multiple provider configurations.
-- Select models according to your requirements.
-- Support for local and remote model integrations.
+### ◈ AI Provider Management
 
-### Research Environment
+Freedom to configure different AI models and providers.
+
+- Multiple provider configurations.
+- Save and manage provider settings.
+- Model selection.
+- Local and remote model integrations.
+
+### ⌘ Research Environment
+
+A unified environment for security research activities.
+
 - Project-based workspace management.
 - Integrated terminal.
 - Browser workspace.
-- Tool management.
+- Security tool management.
 - Authorized scope management.
 
-### Execution Visibility
+### ◷ Execution Visibility
+
+Understand what the agent is doing.
+
 - Agent activity monitoring.
 - Tool execution history.
 - Approval requests.
 - Execution status and logs.
 - Workspace activity tracking.
 
-### Findings & Evidence
+### ⬡ Findings & Evidence
+
+Keep research results organized.
+
 - Centralized findings management.
 - Evidence organization.
 - Severity and confidence tracking.
 - Research report organization.
 
-### Security & Control
+### ◈ Security & Control
+
+Security and transparency are fundamental to AgentHat.
+
 - Explicit authorization and scope management.
 - Approval-based sensitive operations.
 - Execution auditing.
 - Secure provider credential handling.
 
-*Feature availability depends on the current implementation. Unsupported capabilities are not represented as completed features.*
+*Feature availability depends on the current implementation. Planned capabilities are not represented as completed features.*
 
 ---
 
-## Interface
+## ▣ Interface
 
-AgentHat follows a dark, technical workstation design.
+AgentHat follows a dark, technical workstation design inspired by modern developer environments.
 
-The interface focuses on information density, clear execution visibility, and efficient navigation rather than conventional SaaS dashboard patterns.
+The interface emphasizes:
 
-The workspace is designed around three primary areas:
+- Clear information hierarchy.
+- Dense but readable layouts.
+- Operational visibility.
+- Efficient navigation.
+- Context-aware workspace organization.
 
-- **Navigation & Tasks:** Projects, tasks, and execution status.
-- **Agent Workspace:** Activity, tool execution, and approvals.
-- **Live Context:** Browser information, files, and execution details.
+### Workstation Layout
+
+| Workspace | Responsibility |
+|:--|:--|
+| ◉ Navigation & Tasks | Projects, tasks, and execution status |
+| ◈ Agent Workspace | Agent activity, tool execution, and approvals |
+| ⌘ Live Context | Browser information, files, and execution details |
 
 ---
 
-## Technology Stack
+## ⚙ Technology Stack
 
-| Component | Technology |
-|---|---|
+| Layer | Technology |
+|:--|:--|
 | Desktop Framework | Tauri 2 |
 | Frontend | React |
 | Language | TypeScript |
@@ -90,51 +139,74 @@ The workspace is designed around three primary areas:
 | Backend | Python |
 | API Framework | FastAPI |
 | Database | SQLite |
-| Real-time Communication | Server-Sent Events (SSE) |
+| Real-time Communication | Server-Sent Events |
 | Desktop Runtime | WebView2 |
 
 ---
 
-## Architecture
+## ⬡ Architecture
+
+AgentHat uses a native desktop architecture connecting a React frontend with a Python backend.
+
+<div align="center">
 
 ```text
-              AgentHat Desktop
-                     |
-              Tauri 2 Shell
-                     |
-          React + TypeScript UI
-                     |
-              API / SSE
-                     |
-              FastAPI Backend
-                     |
-       +-------------+-------------+
-       |             |             |
-    AI Agent      Tool System    Database
-       |             |             |
-   Providers     Execution      SQLite
-       |         & Approval
-       |
-  AI Models
+                 ┌──────────────────────┐
+                 │     AgentHat         │
+                 │    Desktop App       │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │      Tauri 2         │
+                 │    Native Shell      │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │   React + TypeScript │
+                 │     Frontend UI      │
+                 └──────────┬───────────┘
+                            │
+                       API / SSE
+                            │
+                 ┌──────────▼───────────┐
+                 │    FastAPI Backend   │
+                 └──────────┬───────────┘
+                            │
+             ┌──────────────┼──────────────┐
+             │              │              │
+       ┌─────▼─────┐  ┌─────▼─────┐  ┌─────▼─────┐
+       │ AI Agent  │  │   Tools   │  │ Database  │
+       └─────┬─────┘  └─────┬─────┘  └─────┬─────┘
+             │              │              │
+        Providers      Execution         SQLite
+             │         & Approval
+             │
+          AI Models
 ```
 
-AgentHat uses a native desktop architecture. The Python launcher manages the backend and desktop application lifecycle.
+</div>
+
+### Application Lifecycle
+
+The Python launcher manages the backend and desktop application lifecycle.
+
+Tauri provides the native desktop shell, while the React frontend communicates with the backend through the application's API and real-time event infrastructure.
 
 ---
 
-## Getting Started
+## ⇩ Getting Started
 
 ### Prerequisites
 
-For development, you need:
+For local development:
 
 - Python
 - Node.js and npm
 - Rust toolchain
 - Microsoft C++ Build Tools (Windows)
-- Windows WebView2 Runtime
+- Microsoft WebView2 Runtime
 
-### Clone the Repository
+### 01 — Clone Repository
 
 ```bash
 git clone https://github.com/Alshahriar-07/AgentHat.git
@@ -142,23 +214,23 @@ git clone https://github.com/Alshahriar-07/AgentHat.git
 cd AgentHat
 ```
 
-### Install Dependencies
-
-Install the Python dependencies using the project's dependency configuration:
+### 02 — Install Backend Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Install frontend dependencies:
+### 03 — Install Frontend Dependencies
 
 ```bash
 cd frontend
+
 npm install
+
 cd ..
 ```
 
-### Launch AgentHat
+### 04 — Launch AgentHat
 
 ```bash
 python -m agenthat
@@ -166,11 +238,11 @@ python -m agenthat
 
 The Python launcher starts the backend and opens the native Tauri desktop window.
 
-Follow the repository's current development documentation if dependency installation or setup differs.
+*Development instructions may evolve as the project develops.*
 
 ---
 
-## Project Structure
+## ◫ Project Structure
 
 ```text
 AgentHat/
@@ -192,77 +264,144 @@ AgentHat/
 │   └── v1/
 │
 ├── README.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── ACCESSIBILITY.md
 ├── CHANGELOG.md
 ├── PROJECT_BRAIN.md
 └── TRACE.md
 ```
 
-*The structure above is a high-level overview; individual modules may evolve during development.*
+*High-level project structure. Individual modules may evolve.*
 
 ---
 
-## Security & Responsible Use
+## ⛨ Security & Responsible Use
 
-AgentHat is intended for authorized security research.
+AgentHat is intended for:
 
-Users are responsible for ensuring they have permission to test the systems they interact with.
+- Authorized security research.
+- Bug bounty hunting.
+- Defensive security testing.
+- Educational security analysis.
 
 The project prioritizes:
 
-- Explicit target authorization.
-- Scope-aware research workflows.
-- Approval for sensitive operations.
-- Execution transparency.
-- Secure credential storage.
-- Auditability.
+| Principle | Description |
+|:--|:--|
+| Authorization | Explicit target authorization |
+| Scope | Scope-aware research workflows |
+| Control | Approval for sensitive operations |
+| Transparency | Observable execution |
+| Privacy | Secure credential handling |
+| Accountability | Auditable operations |
 
 Never use AgentHat to access, test, or interfere with systems without authorization.
 
----
-
-## Development Status
-
-**Status: Active Development**
-
-AgentHat is being developed as a Windows-first native desktop application.
-
-The project is evolving through continuous improvements to its agent architecture, execution visibility, workstation interface, and packaging.
-
-Features and capabilities may change between releases.
+See [SECURITY.md](SECURITY.md) for the security policy.
 
 ---
 
-## Roadmap
+## ◷ Development Status
+
+<div align="center">
+
+### ACTIVE DEVELOPMENT
+
+`Windows-first` · `Native Desktop` · `AI Integration`
+
+</div>
+
+AgentHat is actively evolving.
+
+Current development priorities include:
+
+- Improving agent architecture.
+- Building reliable execution workflows.
+- Expanding tool integration.
+- Improving real-time execution visibility.
+- Refining the workstation interface.
+- Strengthening security and permission controls.
+- Preparing stable Windows releases.
+
+Not every planned capability is available in the current version.
+
+---
+
+## ⌁ Roadmap
+
+### Foundation
 
 - [x] Native Tauri desktop foundation
 - [x] Python backend integration
 - [x] Project and task foundations
 - [x] AI provider configuration foundations
 - [x] Terminal and browser foundations
+
+### Agent & Execution
+
 - [ ] Unified real-time execution event system
 - [ ] Complete live tool output streaming
 - [ ] Advanced agent activity monitoring
+- [ ] Improved autonomous task execution
+- [ ] Expanded tool integration
+- [ ] Advanced findings validation
+
+### Quality & Release
+
 - [ ] Complete workstation UI
 - [ ] Comprehensive integration testing
+- [ ] Improved error handling and reliability
 - [ ] Windows installer and release packaging
 
 ---
 
-## License
+## ◈ Documentation
+
+| Document | Description |
+|:--|:--|
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidelines |
+| [SECURITY.md](SECURITY.md) | Security policy |
+| [ACCESSIBILITY.md](ACCESSIBILITY.md) | Accessibility guidelines |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [PROJECT_BRAIN.md](PROJECT_BRAIN.md) | Architecture and development context |
+| [TRACE.md](TRACE.md) | Development records |
+
+---
+
+## ⌘ Contributing
+
+Contributions, ideas, bug reports, and architectural discussions are welcome.
+
+Whether you are interested in improving the interface, integrating AI providers, developing agent capabilities, or strengthening security, your contributions can help shape AgentHat.
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a contribution.
+
+For discussions and feature proposals, use GitHub Discussions.
+
+---
+
+## ◈ License
 
 License information will be published with the project's official release.
 
 ---
 
-## Author
+<div align="center">
 
-**Al Shahriar Sowan**
+## AgentHat
 
-GitHub: [@Alshahriar-07](https://github.com/Alshahriar-07)
+**Observe. Research. Understand.**
 
----
+Built for curiosity. Developed for exploration.
 
-<p align="center">
-  <strong>AgentHat</strong><br>
-  Observe. Research. Understand.
-</p>
+<br>
+
+**Created by [Al Shahriar Sowan](https://github.com/Alshahriar-07)**
+
+<br>
+
+[![GitHub](https://img.shields.io/badge/GitHub-Alshahriar--07-181717?style=flat-square&logo=github)](https://github.com/Alshahriar-07)
+[![Repository](https://img.shields.io/badge/Repository-AgentHat-222222?style=flat-square&logo=github)](https://github.com/Alshahriar-07/AgentHat)
+
+</div>
