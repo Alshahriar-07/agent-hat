@@ -1,154 +1,209 @@
 # Accessibility
 
-AgentHat aims to provide an accessible and comfortable experience for everyone.
+AgentHat aims to make its desktop experience accessible, understandable, and usable across different abilities, interaction methods, and system configurations.
 
-Accessibility should be considered throughout development, from interface design to application behavior. We welcome contributions that improve usability for people with different abilities, devices, and interaction preferences.
+Accessibility is an ongoing engineering consideration, not a feature limited to visual design.
 
-## 1. Our Goals
+This document defines accessibility principles and implementation expectations for contributors.
 
-We aim to make AgentHat:
+## 1. Accessibility Standards
 
-- Easy to navigate and understand.
-- Usable with a keyboard wherever possible.
-- Compatible with assistive technologies.
-- Readable across different display sizes and scaling settings.
-- Clear when communicating errors, warnings, and system states.
-- Consistent in its interaction patterns.
+AgentHat uses the following standards and guidelines as development references:
 
-## 2. Keyboard Navigation
+- **WCAG 2.2 AA** — Web Content Accessibility Guidelines.
+- **WAI-ARIA** — Accessible Rich Internet Applications.
+- **Windows Accessibility** — Platform-specific accessibility behavior.
+- **Reduced Motion** — Respect for system motion preferences.
 
-The application should support keyboard interaction for essential functionality.
+These references guide development. They do not imply that AgentHat is currently certified or fully compliant.
 
-Development guidelines:
+## 2. Keyboard Accessibility
 
-- Interactive elements should be reachable using the keyboard.
-- Maintain a logical tab order.
+Essential application functionality should be accessible without requiring a mouse.
+
+Requirements:
+
+- Interactive elements must support keyboard navigation.
+- Maintain a predictable tab order.
 - Provide visible focus indicators.
-- Support standard keyboard interactions.
-- Avoid keyboard traps.
-- Do not rely exclusively on mouse interactions.
+- Support appropriate Enter and Space interactions.
+- Ensure dialogs and menus manage focus correctly.
+- Prevent keyboard traps.
+- Preserve logical focus when navigating between views.
 
-Keyboard shortcuts should be documented when available.
+Keyboard shortcuts should be consistent and documented.
 
 ## 3. Visual Accessibility
 
 The interface should prioritize readability and visual clarity.
 
-We aim to:
+Guidelines:
 
-- Maintain sufficient foreground and background contrast.
-- Use readable font sizes.
-- Avoid relying exclusively on color to communicate information.
-- Provide clear labels for interactive elements.
-- Use consistent spacing and visual hierarchy.
-- Ensure important information remains visible at different display scaling levels.
+- Maintain sufficient text and interface contrast.
+- Avoid using color as the only indicator of state.
+- Use readable typography and appropriate spacing.
+- Ensure controls have distinguishable interactive states.
+- Support Windows display scaling.
+- Avoid unnecessary visual clutter.
+- Ensure important information remains distinguishable in different interface states.
 
-Animations and visual effects should not interfere with usability.
+Where practical, target WCAG 2.2 AA contrast requirements:
 
-## 4. Screen Readers and Assistive Technology
+- Normal text: 4.5:1.
+- Large text: 3:1.
+- Essential graphical controls and interface components: 3:1.
 
-Where applicable, interface components should support screen readers and assistive technologies.
+## 4. Screen Readers and Assistive Technologies
 
-Contributors should:
+React components should expose meaningful semantic information to assistive technologies.
 
-- Use semantic HTML elements.
-- Provide accessible names for buttons and controls.
-- Add meaningful alternative text to informative images.
+Development expectations:
+
+- Prefer semantic HTML elements.
+- Provide accessible names for interactive controls.
+- Associate labels with form inputs.
+- Use appropriate ARIA attributes when necessary.
+- Provide meaningful alternative text for informative images.
 - Mark decorative images appropriately.
-- Associate form controls with descriptive labels.
-- Communicate dynamic updates using appropriate accessibility attributes.
-- Ensure dialogs and menus have appropriate accessible behavior.
+- Ensure dialogs expose their accessible names and descriptions.
+- Announce important dynamic status updates appropriately.
+
+Avoid unnecessary ARIA attributes when native HTML semantics already provide the required accessibility.
 
 ## 5. Motion and Animation
 
-AgentHat may use animations to improve the interface experience.
+AgentHat uses visual effects and animations as part of its workstation experience.
 
-However:
+Animations must not prevent users from understanding or operating the interface.
 
-- Respect the operating system's reduced-motion preference.
-- Avoid unnecessary continuous animations.
-- Do not use flashing effects.
-- Ensure important information is not communicated only through animation.
-- Provide appropriate alternatives when motion is reduced.
+Requirements:
 
-Animations should enhance the experience, not become a barrier.
+- Respect the `prefers-reduced-motion` media query.
+- Reduce or disable non-essential animations when requested.
+- Avoid flashing or rapidly changing visual effects.
+- Do not communicate critical information exclusively through animation.
+- Keep transitions short and purposeful.
+- Ensure animated elements do not interfere with keyboard focus.
 
-## 6. Forms and Error Messages
+Example:
 
-Forms and configuration screens should be easy to understand.
+```css
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
 
-Guidelines:
+Use this as a starting point and verify that essential interaction feedback remains understandable.
 
-- Every input should have a clear label.
-- Required fields should be identified.
-- Validation errors should explain what needs to be corrected.
-- Errors should not rely only on color.
-- Important feedback should be announced to assistive technologies where appropriate.
-- Preserve user input when validation fails whenever possible.
+## 6. Forms, Feedback, and Errors
 
-## 7. Desktop Application Accessibility
+Configuration screens, provider settings, and other forms should communicate information clearly.
 
-As AgentHat is a desktop application, contributors should consider platform-specific accessibility.
+Requirements:
 
-This includes:
+- Every input must have an accessible label.
+- Required fields must be identifiable.
+- Validation messages must explain the problem.
+- Errors must not rely exclusively on color.
+- Preserve user input when validation fails where possible.
+- Provide clear success, warning, and error feedback.
+- Associate validation messages with their relevant inputs.
+
+## 7. Desktop Accessibility
+
+AgentHat is built with Tauri 2 and React, with Windows as its primary development target.
+
+Contributors should consider:
 
 - Windows display scaling.
 - Keyboard and mouse interaction.
-- Native window behavior.
-- Screen reader compatibility.
-- Focus management.
+- WebView2 accessibility behavior.
+- Native window focus management.
+- Windows screen reader compatibility.
 - System-level accessibility preferences.
+- Consistent interaction behavior across application windows.
 
-Native functionality should remain usable without requiring unnecessary interaction complexity.
+Native desktop functionality should remain understandable and predictable.
 
-## 8. Accessibility in AI Interactions
+## 8. AI Agent Accessibility
 
-AI-generated content and assistant interactions should remain understandable and accessible.
+AgentHat includes AI-assisted workflows, execution monitoring, and approval interactions.
 
-We aim to:
+Accessibility must extend to these workflows.
 
-- Present responses in readable formats.
-- Clearly distinguish assistant messages from system notifications.
-- Make important status changes understandable.
-- Avoid communicating critical information exclusively through voice or sound.
-- Provide text alternatives for important audio-based interactions.
-- Make user approval and permission requests clear.
+Guidelines:
 
-## 9. Reporting Accessibility Issues
+- Clearly distinguish agent messages from system notifications.
+- Display execution states using text and visual indicators.
+- Make approval requests understandable.
+- Ensure sensitive-action confirmations are keyboard accessible.
+- Provide text alternatives for important audio-based information.
+- Avoid relying exclusively on sound or animation for notifications.
+- Keep execution logs readable and navigable.
 
-If you encounter an accessibility problem, please open a GitHub issue.
+Users should be able to understand what the agent is doing without depending on a single sensory channel.
+
+## 9. Accessibility Testing
+
+Contributors should consider accessibility during implementation and review.
+
+Recommended checks:
+
+| Area | Verification |
+|---|---|
+| Keyboard | Navigate essential workflows without a mouse |
+| Focus | Verify visible and logical focus indicators |
+| Contrast | Check text and interface contrast |
+| Screen Readers | Test important controls and notifications |
+| Motion | Verify reduced-motion behavior |
+| Scaling | Check different Windows display scaling settings |
+| Forms | Verify labels, validation, and error feedback |
+| Dialogs | Verify focus handling and keyboard interaction |
+
+Automated accessibility testing is encouraged, but it does not replace manual testing.
+
+## 10. Reporting Accessibility Issues
+
+If you encounter an accessibility issue, report it through GitHub Issues.
 
 Include:
 
-- A description of the problem.
+- A clear description of the issue.
 - The affected screen or component.
-- Steps to reproduce it.
-- Your operating system and relevant settings.
-- Assistive technology details, if applicable.
-- Screenshots or recordings when helpful.
+- Steps to reproduce the problem.
+- Operating system and relevant settings.
+- Assistive technology information, when applicable.
+- Screenshots or recordings, when useful.
 
-Avoid including personal or sensitive information.
+Do not include passwords, API keys, or other sensitive information.
 
-## 10. Contributing Accessibility Improvements
+## 11. Contributing
 
 Accessibility improvements are welcome.
 
-You can contribute by:
+Contributions may include:
 
-- Improving keyboard navigation.
-- Fixing contrast or readability issues.
-- Adding semantic labels.
-- Improving screen reader support.
-- Respecting reduced-motion preferences.
-- Simplifying confusing interactions.
-- Testing the application with assistive technologies.
+- Keyboard navigation improvements.
+- Better semantic HTML.
+- Screen reader compatibility.
+- Contrast and readability improvements.
+- Reduced-motion support.
+- Accessible forms and dialogs.
+- Improved status and notification communication.
 
-Please follow the project's `CONTRIBUTING.md` when submitting changes.
+Please follow [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
 
-## 11. Our Commitment
+## 12. Continuous Improvement
 
-Accessibility is an ongoing process, not a one-time feature.
+Accessibility is an ongoing responsibility throughout AgentHat's development.
 
-We will continue improving AgentHat's usability as the project evolves.
+These guidelines will evolve as the application gains new features, interaction patterns, and platform integrations.
 
-**Technology should be accessible, understandable, and usable by everyone.**
+**Our goal is to make powerful technology easier to understand and use, without unnecessary accessibility barriers.**
