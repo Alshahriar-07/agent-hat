@@ -8,18 +8,18 @@ version = "0.1.0"
 description = "AgentHat - AI-first cybersecurity research workstation"
 requires-python = ">=3.11"
 dependencies = [
-    "fastapi>=0.115",
+    "fastapi>=0.168.5",
     "uvicorn>=0.30",
     "pydantic>=2.7",
     "httpx>=0.27",
-    "keyring>=25.0",
+    "keyring>=25.7.0",
     "fpdf2>=2.7",
     "python-multipart>=0.0.9",
     "pywinpty>=3.1.2; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+dev = ["pytest>=9.2.0", "pytest-asyncio>=0.23"]
 
 [tool.setuptools.packages.find]
 include = ["agenthat*"]
