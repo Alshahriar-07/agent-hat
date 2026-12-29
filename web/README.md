@@ -16,12 +16,14 @@ python -m http.server 8000 --directory web
 |:--|:--|
 | `index.html` | Page content |
 | `css/` | `main` (tokens, layout), `components`, `animations`, `responsive` |
-| `js/hat-data.js` | Mesh traced from `assets/icon.png` |
-| `js/mesh.js` | Canvas renderer for the hat |
-| `js/intro.js` | Opening sequence (once per tab session; Esc skips; off for reduced motion) |
-| `js/animations.js` | Hero loop, reveals, scroll drift |
+| `js/animations.js` | Reveals, scroll drift |
 | `js/navigation.js` | Active section marker, mobile menu |
-| `js/interactions.js` | Tabs, provider index, copy button |
+| `js/interactions.js` | Provider index, copy button |
+| `js/hat-data.js`, `js/mesh.js` | The hat solid and its WebGL renderer |
+| `js/stage.js` | Load animation and scroll story in the hero |
+| `js/hero.js` | Full-size screenshot viewer |
+| `js/workstation.js` | Scroll-driven tour of the app screens |
+| `assets/images/` | Captures of the v0.1.0 frontend with demo data and a scripted model; refresh when the UI changes |
 | `js/operations.js` | Illustrative agent session |
 | `js/evidence.js` | SHA-256 integrity demo (needs https, localhost or a local file) |
 
@@ -32,5 +34,5 @@ for example when an installer ships or providers are tested with live keys.
 
 ## Third-party
 
-- Space Grotesk and JetBrains Mono (SIL Open Font License 1.1), see `assets/fonts/`
+- Archivo and JetBrains Mono (SIL Open Font License 1.1), see `assets/fonts/`
 - Lucide icons (ISC License), inlined as SVG, see `assets/icons/`

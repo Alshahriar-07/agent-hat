@@ -15,11 +15,16 @@
     marker.style.width = a.offsetWidth + 24 + "px";
     marker.style.transform = "translateX(" + (a.offsetLeft - 12) + "px)";
   }
+  function light() {
+    var over = window.scrollY < document.getElementById("top").offsetHeight - bar.offsetHeight && !bar.classList.contains("open");
+    bar.classList.toggle("on-light", over);
+    bar.classList.toggle("scrolled", !over);
+  }
   function update() {
     queued = false;
     var line = window.innerHeight * 0.4, key = null;
     sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) key = s.dataset.nav; });
-    bar.classList.toggle("scrolled", window.scrollY > 8);
+    light();
     if (key === current) return;
     current = key;
     links.forEach(function (l) {
@@ -31,6 +36,7 @@
   function setMenu(open) {
     bar.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
+    light();
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.documentElement.classList.toggle("menu-open", open);
   }

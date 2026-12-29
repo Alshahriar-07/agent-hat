@@ -29,12 +29,6 @@
     select(items[0]);
   }
 
-  tabs(document.getElementById("env-tabs"), function (tab) {
-    document.querySelectorAll(".env-panel").forEach(function (p) {
-      p.hidden = p.id !== tab.getAttribute("aria-controls");
-    });
-  });
-
   var detail = document.getElementById("provider-detail");
   tabs(document.getElementById("provider-tabs"), function (tab) {
     var d = tab.dataset;

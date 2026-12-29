@@ -2,8 +2,6 @@
   .console { grid-template-columns: 200px minmax(0, 1.4fr) minmax(0, 1fr); }
   #log li { grid-template-columns: 3.4em 1fr; row-gap: 0; }
   #log li span:nth-child(3) { grid-column: 2; }
-  .env-panel { grid-template-columns: 1fr; align-content: center; gap: 32px; }
-  .hero-meta { display: none !important; }
 }
 @media (max-width: 1100px) {
   .bar { grid-template-columns: 1fr auto; }
@@ -19,11 +17,6 @@
   .head { margin-bottom: 36px; }
   .product-notes { grid-template-columns: 1fr 1fr; }
   .product-notes ul { grid-column: 1 / -1; padding-left: 16px; }
-  .env { grid-template-columns: minmax(0, 1fr); }
-  .env-tabs { flex-direction: row; overflow-x: auto; padding: 0; border-bottom: 1px solid var(--line); }
-  .env-tabs button { padding: 16px 20px; font-size: 18px; gap: 10px; }
-  .env-tabs button::after { left: 14px; right: 14px; top: auto; bottom: 0; width: auto; }
-  .env-stage { border-left: 0; min-height: 520px; }
   .console { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .plan, .stream { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--line); }
   .stream { height: 520px; }
@@ -33,9 +26,6 @@
   .arch li::before { left: -5px; top: 6px; }
 }
 @media (max-width: 899px) {
-  .hero .hero-id { top: calc(var(--bar) + 2vh); }
-  .display { font-size: clamp(34px, 11.4vw, 100px); }
-  .hero-foot { padding-bottom: 28px; gap: 18px; }
   .statement .indent { padding-left: 8vw; }
   .giant-mark { position: static; width: 70%; margin: 0 0 32px auto; display: block; }
   .final { min-height: 0; }
@@ -46,11 +36,33 @@
   .ver { display: none; }
   .product-notes { grid-template-columns: 1fr; }
   .statement { font-size: 10.2vw; }
-  .hero-foot .actions { width: 100%; flex-wrap: nowrap; }
-  .hero-foot .btn { flex: 1; padding: 0 10px; font-size: 15px; }
   .rows li { grid-template-columns: 1fr auto; }
   .rows li span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
   .skeleton { padding: 32px 10%; }
-  .intro-status { bottom: 84px; left: 20px; }
   .intro-skip { right: 20px; }
+}
+
+/* The tour becomes a plain tap-through where pinning would not fit. */
+@media (max-width: 1100px), (max-height: 639px), (prefers-reduced-motion: reduce) {
+  .workstation { height: auto; }
+  .ws-pin { position: static; height: auto; display: block; padding: 10vh var(--gutter); }
+  .ws-nav { flex-direction: row; overflow-x: auto; gap: 24px; margin: 28px 0 16px; border-bottom: 1px solid var(--line); }
+  .ws-nav button { flex: none; font-size: 18px; padding: 12px 0; gap: 8px; }
+  .ws-nav button[aria-pressed="true"] { transform: none; }
+  .ws-nav button::before { left: 0; right: 0; width: auto; top: auto; bottom: 0; }
+  .ws-copy { min-height: 0; margin-bottom: 22px; }
+  .ws-stage { padding-right: 0; }
+  .ws-screen { width: 100%; }
+  .ws-note { text-align: left; padding: 0; }
+}
+
+@media (max-width: 899px) {
+  .h-open { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 20px; padding: var(--bar) 20px 32px; }
+  .hero h1 { font-size: clamp(46px, 14vw, 100px); }
+  .h-open .actions { margin-top: 24px; }
+  .h-open .pill { padding: 0 20px; }
+  .h-open ul { display: none; }
+  .h-end figure { width: 94vw; margin-left: -47vw; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-about { grid-column: 1 / -1; }
 }
