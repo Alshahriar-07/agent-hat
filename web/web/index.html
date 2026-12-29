@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentHat: AI-powered cybersecurity research workstation</title>
+  <meta name="description" content="An open-source research workstation for ethical hackers and bug bounty hunters. Scope-aware agent, approvals, evidence and reports.">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="assets/icons/favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body>
+  <a class="skip-link" href="#product">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4e6e9"/><stop offset=".55" stop-color="#a0a4a8"/><stop offset="1" stop-color="#7b8086"/>
+    </linearGradient>
+  </svg>
+
+  <div class="intro" id="intro" hidden>
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <p class="intro-name" aria-hidden="true"><span><i>Agent</i></span><span><i>Hat</i></span></p>
+    <p class="intro-status" id="intro-status" role="status"></p>
+    <button class="intro-skip" id="intro-skip" type="button">Skip intro <kbd>Esc</kbd></button>
+  </div>
+
+  <header class="bar" id="bar">
+    <a class="brand" href="#top"><svg class="mark" viewBox="66 286 888 450" aria-hidden="true" focusable="false"><path fill="url(#silver)" d="M730 430L676 313L663 297L653 293L621 298L483 344L465 343L382 321L365 321L350 331L342 345L281 509L351 507L436 496L729 433ZM946 468L920 460L878 455L824 456L775 462L661 488L385 567L296 585L226 592L226 584L241 541L172 570L113 601L77 629L73 643L80 653L94 660L151 670L219 669L324 653L446 621L809 501L890 479ZM704 623L521 707L514 714L602 721L620 718L644 698ZM340 688L384 723L396 729L468 719L452 710L392 693Z"/><path fill="#3a3e43" d="M663 297L642 294L617 321L532 429L495 484L729 433L680 321Z"/></svg><b>AgentHat</b><span class="ver">v0.1.0 dev</span></a>
+    <nav class="bar-links" id="menu" aria-label="Primary">
+      <span class="marker" id="marker" aria-hidden="true"></span>
+      <a href="#product" data-key="product">Product</a>
+      <a href="#workstation" data-key="capabilities">Capabilities</a>
+      <a href="#providers" data-key="architecture">Architecture</a>
+      <a href="#open-source" data-key="docs">Documentation</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="plain" href="https://github.com/Alshahriar-07/agent-hat" rel="noopener">GitHub</a>
+      <a class="btn solid small" href="#install"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Get AgentHat</a>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas id="hero-canvas" role="img" aria-label="The AgentHat hat mark drawn as a three-dimensional wireframe"></canvas>
+      <div class="hero-id form f1"><strong>AGENTHAT</strong><span>Research workstation for Windows</span></div>
+      <h1 id="hero-title" class="display">
+        <span class="line l1"><span>AI-POWERED</span></span>
+        <span class="line l2"><span>CYBERSECURITY</span></span>
+        <span class="line l3"><span class="outline">RESEARCH.</span></span>
+      </h1>
+      <div class="hero-foot form f2">
+        <p>An intelligent cybersecurity research workstation built for ethical hackers and bug bounty hunters.</p>
+        <div class="actions">
+          <a class="btn solid" href="#product">Explore AgentHat</a>
+          <a class="btn" href="https://github.com/Alshahriar-07/agent-hat" rel="noopener">View Source</a>
+        </div>
+      </div>
+      <dl class="hero-meta form f3">
+        <div><dt>Shell</dt><dd>Tauri 2</dd></div>
+        <div><dt>Backend</dt><dd>127.0.0.1</dd></div>
+        <div><dt>Licence</dt><dd>Apache 2.0</dd></div>
+      </dl>
+    </section>
+
+    <section class="product pad" id="product" data-nav="product" aria-labelledby="product-title">
+      <div data-reveal>
+        <h2 id="product-title" class="statement">
+          <span>You describe the task.</span>
+          <span>It plans the work,</span>
+          <span class="indent">asks before it acts,</span>
+          <span class="dim">and keeps the proof.</span>
+        </h2>
+        <div class="product-notes">
+          <p>AgentHat is a multi-workspace desktop environment with an AI agent at its centre. It helps you plan a permitted research task, coordinate tools, read what comes back, organise evidence and prepare the report.</p>
+          <p>Prefer to drive yourself? Every workspace also works by hand.</p>
+          <ul>
+            <li><b>Scope is enforced outside the model.</b> Rules are versioned per project, deny wins, and an unconfirmed scope denies everything.</li>
+            <li><b>Model output is never run as a shell command.</b> Tool calls pass through a policy broker with fixed templates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="workstation" id="workstation" data-nav="capabilities" aria-labelledby="ws-title">
+      <header class="pad head" data-reveal>
+        <h2 id="ws-title">One desk for the whole investigation</h2>
+        <p>Seven places you work, all bound to the same project and its scope. Choose one. The panels are schematics, not screenshots.</p>
+      </header>
+      <div class="env" data-reveal>
+        <div class="env-tabs" id="env-tabs" role="tablist" aria-label="Environments" aria-orientation="vertical">
+          <button role="tab" id="t-agent" aria-controls="p-agent" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></svg><span>Agent</span></button>
+          <button role="tab" id="t-browser" aria-controls="p-browser" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg><span>Browser</span></button>
+          <button role="tab" id="t-terminal" aria-controls="p-terminal" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></svg><span>Terminal</span></button>
+          <button role="tab" id="t-recon" aria-controls="p-recon" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" /> <path d="M4 6h.01" /> <path d="M2.29 9.62a10 10 0 1 0 19.02-1.27" /> <path d="M16.24 7.76a6 6 0 1 0-8.01 8.91" /> <path d="M12 18h.01" /> <path d="M17.99 11.66a6 6 0 0 1-2.22 5.01" /> <circle cx="12" cy="12" r="2" /> <path d="m13.41 10.59 5.66-5.66" /></svg><span>Recon</span></button>
+          <button role="tab" id="t-tools" aria-controls="p-tools" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><span>Tools</span></button>
+          <button role="tab" id="t-findings" aria-controls="p-findings" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></svg><span>Findings</span></button>
+          <button role="tab" id="t-evidence" aria-controls="p-evidence" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /> <path d="M14 13.12c0 2.38 0 6.38-1 8.88" /> <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /> <path d="M2 12a10 10 0 0 1 18-6" /> <path d="M2 16h.01" /> <path d="M21.8 16c.2-2 .131-5.354 0-6" /> <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /> <path d="M8.65 22c.21-.66.45-1.32.57-2" /> <path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></svg><span>Evidence</span></button>
+        </div>
+        <div class="env-stage">
+          <div class="env-panel" id="p-agent" role="tabpanel" aria-labelledby="t-agent" tabindex="0">
+            <div class="env-copy"><h3>A plan you can read before it runs</h3><p>The agent writes a step plan, calls tools through the broker and streams events. Pause, resume or cancel at any point.</p></div>
+            <ol class="sch rows"><li><span>Plan</span><span>Confirm the host answers</span><span>done</span></li><li class="on"><span>Run</span><span>Identify exposed services</span><span>approval</span></li><li><span>Next</span><span>Draft findings for review</span><span>queued</span></li></ol>
+          </div>
+          <div class="env-panel" id="p-browser" role="tabpanel" aria-labelledby="t-browser" tabindex="0">
+            <div class="env-copy"><h3>Look at the target beside your notes</h3><p>Project-bound browser sessions with history. Save what you see as an observation, or open the page in your own browser. The view is a sandboxed frame; there is no intercepting proxy yet.</p></div>
+            <div class="sch window"><div class="url">https://app.example.com/login</div><div class="skeleton"><i></i><i></i><i></i><i></i></div><div class="tag">Save as observation</div></div>
+          </div>
+          <div class="env-panel" id="p-terminal" role="tabpanel" aria-labelledby="t-terminal" tabindex="0">
+            <div class="env-copy"><h3>Your shell, inside the project</h3><p>Terminal sessions use Windows ConPTY, with a pipe fallback. This is the manual path: you type, you run.</p></div>
+            <pre class="sch code">PS projects\demo&gt; curl.exe -I https://app.example.com
+HTTP/1.1 200 OK
+content-type: text/html
+server: nginx
+
+PS projects\demo&gt; <span class="caret"></span></pre>
+          </div>
+          <div class="env-panel" id="p-recon" role="tabpanel" aria-labelledby="t-recon" tabindex="0">
+            <div class="env-copy"><h3>Assets and observations in one record</h3><p>Collect what you learn about in-scope assets, or import it from elsewhere.</p></div>
+            <svg class="sch graph" viewBox="0 0 600 300" aria-label="Schematic of hosts connected to an in-scope domain, with one host outside scope"><g class="edges"><path d="M120 150L300 60M120 150L300 150M120 150L300 240M300 60L480 40M300 60L480 110M300 150L480 180"/><path class="cut" d="M300 240L480 250"/></g><g class="nodes"><circle cx="120" cy="150" r="9"/><circle cx="300" cy="60" r="6"/><circle cx="300" cy="150" r="6"/><circle cx="300" cy="240" r="6"/><circle cx="480" cy="40" r="4"/><circle cx="480" cy="110" r="4"/><circle cx="480" cy="180" r="4"/><circle class="cut" cx="480" cy="250" r="5"/></g><g class="labels"><text x="40" y="180">example.com</text><text x="262" y="40">app</text><text x="262" y="132">api</text><text x="262" y="270">static</text><text x="398" y="284">third party, denied</text></g></svg>
+          </div>
+          <div class="env-panel" id="p-tools" role="tabpanel" aria-labelledby="t-tools" tabindex="0">
+            <div class="env-copy"><h3>A short, fixed list of tools</h3><p>Built in: read-only HTTP, DNS lookup, observations, finding drafts and notes. External tools are off until you enable them, and each run needs approval. You install the binaries yourself.</p></div>
+            <ul class="sch rows"><li><span>nmap</span><span>top 100 TCP ports</span><span>off</span></li><li><span>subfinder</span><span>passive subdomains</span><span>off</span></li><li><span>httpx</span><span>probe a URL</span><span>off</span></li><li><span>nuclei</span><span>template checks</span><span>off</span></li></ul>
+          </div>
+          <div class="env-panel" id="p-findings" role="tabpanel" aria-labelledby="t-findings" tabindex="0">
+            <div class="env-copy"><h3>The agent drafts, you confirm</h3><p>Findings carry severity and confidence. Only a person can mark one "Confirmed by User".</p></div>
+            <ul class="sch rows"><li class="on"><span>low</span><span>Missing HSTS header</span><span>draft</span></li><li><span>info</span><span>Server banner exposed</span><span>draft</span></li></ul>
+          </div>
+          <div class="env-panel" id="p-evidence" role="tabpanel" aria-labelledby="t-evidence" tabindex="0">
+            <div class="env-copy"><h3>Proof that can be checked later</h3><p>Files are stored in the project, hashed with SHA-256 on the way in and verifiable at any time.</p></div>
+            <ul class="sch rows"><li><span>txt</span><span>response-headers.txt</span><span>verified</span></li><li><span>png</span><span>login-page.png</span><span>verified</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ops pad" id="operations" data-nav="capabilities" aria-labelledby="ops-title">
+      <header class="head" data-reveal>
+        <h2 id="ops-title">Watch it work. Stop it when you want.</h2>
+        <p><strong>Illustrative session, not connected to the app.</strong> Event names match AgentHat's event stream; hosts and output are made up. The approval choice is yours.</p>
+      </header>
+      <div class="console" id="console" data-reveal>
+        <div class="console-bar"><span>Task: map app.example.com</span><span id="run-state" role="status">Ready</span><button type="button" class="text-btn" id="replay"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>Replay</button></div>
+        <ol class="plan" id="plan"><li>Confirm the host answers</li><li>Identify exposed services</li><li>Draft findings for review</li></ol>
+        <div class="stream"><h3>Research events</h3><ol id="log"></ol>
+          <div class="gate" id="gate" hidden>
+            <p><b>Run nmap against app.example.com?</b><code>nmap -sV -Pn -T3 --top-ports 100 app.example.com</code></p>
+            <div class="actions"><button type="button" class="btn solid small" id="approve"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>Approve run</button><button type="button" class="btn small" id="reject"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>Reject</button></div>
+          </div>
+        </div>
+        <div class="pane term"><h3>Tool execution</h3><pre id="term"></pre></div>
+        <div class="pane web"><h3>Browser and HTTP activity</h3><div id="browser-body"></div></div>
+      </div>
+    </section>
+
+    <section class="research" id="research" data-nav="capabilities" aria-labelledby="res-title">
+      <div class="drift" aria-hidden="true"><span data-drift="260">EVIDENCE</span></div>
+      <div class="pad research-grid">
+        <div data-reveal>
+          <h2 id="res-title">From observation to report without losing the thread</h2>
+          <ol class="chain">
+            <li><b>Project</b><span>holds scope, notes and sessions</span></li>
+            <li><b>Observation</b><span>what you or the agent saw</span></li>
+            <li><b>Evidence</b><span>the file that shows it, hashed</span></li>
+            <li><b>Finding</b><span>drafted, then confirmed by you</span></li>
+            <li><b>Report</b><span>Markdown or PDF, reviewed before export</span></li>
+          </ol>
+        </div>
+        <div class="integrity" id="integrity" data-reveal>
+          <h3>Try the integrity check</h3>
+          <label for="evidence">Edit one character of this captured response</label>
+          <textarea id="evidence" spellcheck="false" rows="6">HTTP/1.1 200 OK
+content-type: text/html
+server: nginx
+x-frame-options: DENY</textarea>
+          <dl><dt>SHA-256 at ingest</dt><dd id="hash-stored"></dd><dt>SHA-256 now</dt><dd id="hash-now"></dd></dl>
+          <p id="verdict" role="status"></p>
+          <button type="button" class="btn small" id="ingest">Ingest this version</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="providers pad" id="providers" data-nav="architecture" aria-labelledby="prov-title">
+      <header class="head" data-reveal>
+        <h2 id="prov-title">Bring the model you trust</h2>
+        <p>Save several provider profiles, pick a default model, and assign models per agent role. Keys go to Windows Credential Manager, never to the database, logs or frontend storage. Adapters are tested against mocked endpoints and not yet against live keys.</p>
+      </header>
+      <div class="prov" data-reveal>
+        <div class="prov-list" id="provider-tabs" role="tablist" aria-label="Providers">
+          <button role="tab" type="button" id="v1" aria-controls="provider-detail" data-where="Remote" data-url="api.openai.com/v1" data-key="API key" data-tools="Native tool calls">OpenAI</button>
+          <button role="tab" type="button" id="v2" aria-controls="provider-detail" data-where="Remote" data-url="api.anthropic.com" data-key="API key" data-tools="JSON-in-text tool protocol">Anthropic</button>
+          <button role="tab" type="button" id="v3" aria-controls="provider-detail" data-where="Remote" data-url="generativelanguage.googleapis.com" data-key="API key" data-tools="JSON-in-text tool protocol">Google Gemini</button>
+          <button role="tab" type="button" id="v4" aria-controls="provider-detail" data-where="Remote" data-url="api.deepseek.com/v1" data-key="API key" data-tools="Native tool calls">DeepSeek</button>
+          <button role="tab" type="button" id="v5" aria-controls="provider-detail" data-where="Remote" data-url="openrouter.ai/api/v1" data-key="API key" data-tools="Native tool calls">OpenRouter</button>
+          <button role="tab" type="button" id="v6" aria-controls="provider-detail" data-where="Remote" data-url="api.groq.com/openai/v1" data-key="API key" data-tools="Native tool calls">Groq</button>
+          <button role="tab" type="button" id="v7" aria-controls="provider-detail" data-where="Local" data-url="127.0.0.1:11434" data-key="No key" data-tools="JSON-in-text tool protocol">Ollama</button>
+          <button role="tab" type="button" id="v8" aria-controls="provider-detail" data-where="Local" data-url="127.0.0.1:8080/v1" data-key="Key optional" data-tools="Native tool calls">llama.cpp</button>
+          <button role="tab" type="button" id="v9" aria-controls="provider-detail" data-where="Your endpoint" data-url="any /chat/completions API" data-key="Key optional" data-tools="Native tool calls">Custom</button>
+        </div>
+        <div class="prov-detail" id="provider-detail" role="tabpanel" tabindex="0">
+          <p class="prov-name" data-f="name"></p>
+          <dl><div><dt>Runs</dt><dd data-f="where"></dd></div><div><dt>Default endpoint</dt><dd data-f="url"></dd></div><div><dt>Credential</dt><dd data-f="key"></dd></div><div><dt>Tool use</dt><dd data-f="tools"></dd></div></dl>
+        </div>
+      </div>
+      <ol class="arch" data-reveal aria-label="Architecture from interface to model">
+        <li><b>Tauri 2 shell</b><span>native window</span></li>
+        <li><b>React + TypeScript</b><span>12 workspaces</span></li>
+        <li><b>FastAPI on 127.0.0.1</b><span>bearer token per run</span></li>
+        <li><b>Policy broker</b><span>scope, risk, approval</span></li>
+        <li><b>SQLite and your provider</b><span>local data, chosen model</span></li>
+      </ol>
+    </section>
+
+    <section class="oss" id="open-source" data-nav="docs" aria-labelledby="open-title">
+      <div class="pad oss-grid">
+        <div data-reveal>
+          <h2 id="open-title">Open source, and honest about its stage</h2>
+          <p>AgentHat is in active development under the Apache 2.0 licence. Read the code, file a bug, propose a feature.</p>
+          <ul class="doc-links">
+            <li><a href="https://github.com/Alshahriar-07/agent-hat#readme" rel="noopener">Read the README</a></li>
+            <li><a href="https://github.com/Alshahriar-07/agent-hat/blob/main/CONTRIBUTING.md" rel="noopener">Contribute</a></li>
+            <li><a href="https://github.com/Alshahriar-07/agent-hat/blob/main/SECURITY.md" rel="noopener">Report a vulnerability</a></li>
+            <li><a href="https://github.com/Alshahriar-07/agent-hat/blob/main/LICENCE" rel="noopener">Licence</a></li>
+          </ul>
+          <h3>Not there yet</h3>
+          <p class="dim">No installer or packaged EXE. No container or VM isolation for tools. No native browser view or proxy.</p>
+        </div>
+        <div class="install" id="install" data-reveal>
+          <h3>Run it from source on Windows</h3>
+          <p>You need Python 3.11 or later, Node.js with npm, the Rust toolchain, Microsoft C++ Build Tools and WebView2.</p>
+          <pre id="commands">git clone https://github.com/Alshahriar-07/agent-hat.git
+cd agent-hat
+pip install -r requirements.txt
+cd frontend
+npm install
+cd ..
+python -m agenthat</pre>
+          <button type="button" class="btn small" id="copy">Copy commands</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <div class="final-inner pad" data-reveal>
+        <svg class="giant-mark" viewBox="66 286 888 450" aria-hidden="true" focusable="false"><path fill="url(#silver)" d="M730 430L676 313L663 297L653 293L621 298L483 344L465 343L382 321L365 321L350 331L342 345L281 509L351 507L436 496L729 433ZM946 468L920 460L878 455L824 456L775 462L661 488L385 567L296 585L226 592L226 584L241 541L172 570L113 601L77 629L73 643L80 653L94 660L151 670L219 669L324 653L446 621L809 501L890 479ZM704 623L521 707L514 714L602 721L620 718L644 698ZM340 688L384 723L396 729L468 719L452 710L392 693Z"/><path fill="#3a3e43" d="M663 297L642 294L617 321L532 429L495 484L729 433L680 321Z"/></svg>
+        <h2 id="final-title"><span>Observe.</span><span>Research.</span><span class="outline">Understand.</span></h2>
+        <div class="actions">
+          <a class="btn solid" href="#install"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Get AgentHat</a>
+          <a class="btn" href="https://github.com/Alshahriar-07/agent-hat" rel="noopener">View Source</a>
+        </div>
+      </div>
+      <div class="word" aria-hidden="true"><span data-drift="-120">AGENTHAT</span></div>
+    </section>
+  </main>
+
+  <footer class="foot pad">
+    <p>Use AgentHat only on systems you own or are authorised to test.</p>
+    <p>Created by <a href="https://github.com/Alshahriar-07" rel="noopener">Al Shahriar Sowan</a></p>
+    <button type="button" class="text-btn" id="replay-intro">Replay intro</button>
+  </footer>
+
+  <script src="js/hat-data.js"></script>
+  <script src="js/mesh.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/operations.js"></script>
+  <script src="js/evidence.js"></script>
+</body>
+</html>
