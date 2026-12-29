@@ -57,12 +57,16 @@
 }
 
 @media (max-width: 899px) {
-  .h-open { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 20px; padding: var(--bar) 20px 32px; }
-  .hero h1 { font-size: clamp(46px, 14vw, 100px); }
-  .h-open .actions { margin-top: 24px; }
-  .h-open .pill { padding: 0 20px; }
-  .h-open ul { display: none; }
-  .h-end figure { width: 94vw; margin-left: -47vw; }
+  .hero-body { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 8px; }
+  .emblem { order: -1; justify-self: center; width: min(100%, 560px, 44svh); }
+  .hero h1 { font-size: clamp(48px, 13vw, 92px); }
+  .hero-copy > p { margin-top: 20px; }
+  .cta { margin-top: 28px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-about { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .hero-base { font-size: 11px; grid-template-columns: 1fr auto; gap: 14px 8px; padding-bottom: 18px; }
+  .cue { order: -1; grid-column: 1 / -1; justify-self: center; }
+  .motto { letter-spacing: .04em; white-space: nowrap; }
 }

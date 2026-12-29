@@ -19,8 +19,8 @@ python -m http.server 8000 --directory web
 | `js/animations.js` | Reveals, scroll drift |
 | `js/navigation.js` | Active section marker, mobile menu |
 | `js/interactions.js` | Provider index, copy button |
-| `js/hat-data.js`, `js/mesh.js` | The hat solid and its WebGL renderer |
-| `js/stage.js` | Load animation and scroll story in the hero |
+| `js/hat-data.js`, `js/mesh.js` | The traced hat solid and its brushed-metal WebGL renderer |
+| `js/stage.js` | Hero emblem entrance and pointer response |
 | `js/hero.js` | Full-size screenshot viewer |
 | `js/workstation.js` | Scroll-driven tour of the app screens |
 | `assets/images/` | Captures of the v0.1.0 frontend with demo data and a scripted model; refresh when the UI changes |

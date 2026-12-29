@@ -55,6 +55,4 @@
     if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { done(true); }, fallback);
     else fallback();
   });
-
-  document.getElementById("replay-intro").addEventListener("click", function () { window.Intro.play(); });
 })();
